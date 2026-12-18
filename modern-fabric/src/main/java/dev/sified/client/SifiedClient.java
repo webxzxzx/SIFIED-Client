@@ -9,6 +9,7 @@ import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
 import net.minecraft.text.Text;
+import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
 
 /** SIFIED's purple/yellow client-side Click GUI. */
@@ -26,7 +27,7 @@ public final class SifiedClient implements ClientModInitializer {
                 "key.sified.open_gui",
                 InputUtil.Type.KEYSYM,
                 GLFW.GLFW_KEY_RIGHT_SHIFT,
-                "category.sified"
+                KeyBinding.Category.create(Identifier.of("sified", "client"))
         ));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openMenu.wasPressed()) {
@@ -87,7 +88,7 @@ public final class SifiedClient implements ClientModInitializer {
                 else return super.mouseClicked(click, doubled);
                 return true;
             }
-            return super.mouseClicked(mouseX, mouseY, button);
+            return super.mouseClicked(click, doubled);
         }
 
         @Override
