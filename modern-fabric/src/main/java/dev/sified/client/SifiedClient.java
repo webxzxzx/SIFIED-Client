@@ -4,6 +4,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
@@ -71,8 +72,11 @@ public final class SifiedClient implements ClientModInitializer {
         }
 
         @Override
-        public boolean mouseClicked(double mouseX, double mouseY, int button) {
-            if (button != 0) return super.mouseClicked(mouseX, mouseY, button);
+        public boolean mouseClicked(Click click, boolean doubled) {
+            double mouseX = click.x();
+            double mouseY = click.y();
+            int button = click.button();
+            if (button != 0) return super.mouseClicked(click, doubled);
             int x = width / 2 - 115;
             int y = height / 2 - 92;
             if (mouseX >= x + 10 && mouseX <= x + 220) {
@@ -80,7 +84,7 @@ public final class SifiedClient implements ClientModInitializer {
                 else if (mouseY >= y + 74 && mouseY <= y + 96) keystrokes = !keystrokes;
                 else if (mouseY >= y + 98 && mouseY <= y + 120) armorHud = !armorHud;
                 else if (mouseY >= y + 122 && mouseY <= y + 144) customCrosshair = !customCrosshair;
-                else return super.mouseClicked(mouseX, mouseY, button);
+                else return super.mouseClicked(click, doubled);
                 return true;
             }
             return super.mouseClicked(mouseX, mouseY, button);
