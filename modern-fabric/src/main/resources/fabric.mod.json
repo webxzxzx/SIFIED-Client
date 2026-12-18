@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "sified",
+  "version": "${version}",
+  "name": "SIFIED Client",
+  "description": "Purple and yellow client-side menu and HUD starter.",
+  "authors": ["SIFIED"],
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.sified.client.SifiedClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.11",
+    "java": ">=21"
+  }
+}
