@@ -14,7 +14,7 @@ import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
 
-/** SIFIED's purple/yellow client-side Click GUI. */
+/** SIFIED's purple-only client-side Click GUI. */
 public final class SifiedClient implements ClientModInitializer {
     private static KeyBinding openMenu;
 
@@ -90,7 +90,7 @@ public final class SifiedClient implements ClientModInitializer {
     public static final class SifiedMenu extends Screen {
         private static final int BG = 0xFF180D2B;
         private static final int PANEL = 0xFF39205C;
-        private static final int YELLOW = 0xFFFFD83D;
+        private static final int ACCENT = 0xFFB88AFF;
         private static final int PURPLE = 0xFFB88AFF;
         private static final int ROW = 24;
 
@@ -104,7 +104,7 @@ public final class SifiedClient implements ClientModInitializer {
             int x = width / 2 - 115;
             int y = height / 2 - 92;
             ctx.fill(x, y, x + 230, y + 224, PANEL);
-            ctx.fill(x, y, x + 230, y + 4, YELLOW);
+            ctx.fill(x, y, x + 230, y + 4, ACCENT);
             ctx.drawCenteredTextWithShadow(textRenderer, Text.literal("SIFIED"), width / 2, y + 14, YELLOW);
             ctx.drawCenteredTextWithShadow(textRenderer, Text.literal("RIGHT SHIFT  •  CLICK TO TOGGLE"), width / 2, y + 32, PURPLE);
             drawModule(ctx, "FPS HUD", fpsHud, x, y + 52, mouseX, mouseY);
@@ -121,7 +121,7 @@ public final class SifiedClient implements ClientModInitializer {
             boolean hover = mouseX >= x + 10 && mouseX <= x + 220 && mouseY >= y - 2 && mouseY <= y + 20;
             ctx.fill(x + 10, y - 2, x + 220, y + 20, hover ? 0xFF543477 : 0xFF24143C);
             ctx.drawTextWithShadow(textRenderer, Text.literal(label), x + 20, y + 4, 0xFFFFFFFF);
-            ctx.drawTextWithShadow(textRenderer, Text.literal(enabled ? "ON" : "OFF"), x + 184, y + 4, enabled ? YELLOW : PURPLE);
+            ctx.drawTextWithShadow(textRenderer, Text.literal(enabled ? "ON" : "OFF"), x + 184, y + 4, enabled ? ACCENT : PURPLE);
         }
 
         @Override
