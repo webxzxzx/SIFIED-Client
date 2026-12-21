@@ -3,6 +3,9 @@ package dev.sified.client;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.option.GraphicsMode;
+import net.minecraft.client.option.CloudRenderMode;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
@@ -20,6 +23,7 @@ public final class SifiedClient implements ClientModInitializer {
     public static boolean keystrokes = false;
     public static boolean armorHud = false;
     public static boolean customCrosshair = false;
+    public static boolean extremeFps = false;
 
     @Override
     public void onInitializeClient() {
@@ -37,7 +41,7 @@ public final class SifiedClient implements ClientModInitializer {
         });
     }
 
-    public static final class SifiedMenu extends Screen {
+    private static void applyExtremeFps(boolean enabled) {\n        MinecraftClient client = MinecraftClient.getInstance();\n        if (client == null) return;\n        var options = client.options;\n        if (enabled) {\n            // Aggressive client-side profile: trades visuals and distant simulation for frame rate.\n            options.getViewDistance().setValue(6);\n            options.getSimulationDistance().setValue(4);\n            options.getEntityDistanceScaling().setValue(0.5);\n            options.getCloudRenderMode().setValue(CloudRenderMode.OFF);\n            options.getCloudRenderDistance().setValue(0);\n            options.getGraphicsMode().setValue(GraphicsMode.FAST);\n            options.getEntityShadows().setValue(false);\n            options.getAo().setValue(false);\n            options.getMaxFps().setValue(260);\n            options.getEnableVsync().setValue(false);\n        }\n    }\n\n    public static final class SifiedMenu extends Screen {
         private static final int BG = 0xFF180D2B;
         private static final int PANEL = 0xFF39205C;
         private static final int YELLOW = 0xFFFFD83D;
@@ -53,15 +57,15 @@ public final class SifiedClient implements ClientModInitializer {
             ctx.fill(0, 0, width, height, BG);
             int x = width / 2 - 115;
             int y = height / 2 - 92;
-            ctx.fill(x, y, x + 230, y + 200, PANEL);
+            ctx.fill(x, y, x + 230, y + 224, PANEL);
             ctx.fill(x, y, x + 230, y + 4, YELLOW);
             ctx.drawCenteredTextWithShadow(textRenderer, Text.literal("SIFIED"), width / 2, y + 14, YELLOW);
             ctx.drawCenteredTextWithShadow(textRenderer, Text.literal("RIGHT SHIFT  •  CLICK TO TOGGLE"), width / 2, y + 32, PURPLE);
             drawModule(ctx, "FPS HUD", fpsHud, x, y + 52, mouseX, mouseY);
             drawModule(ctx, "Keystrokes", keystrokes, x, y + 76, mouseX, mouseY);
             drawModule(ctx, "Armor HUD", armorHud, x, y + 100, mouseX, mouseY);
-            drawModule(ctx, "Custom Crosshair", customCrosshair, x, y + 124, mouseX, mouseY);
-            ctx.drawCenteredTextWithShadow(textRenderer, Text.literal("Tap RIGHT SHIFT to close"), width / 2, y + 176, 0xFFCCCCCC);
+            drawModule(ctx, "Custom Crosshair", customCrosshair, x, y + 124, mouseX, mouseY);\n            drawModule(ctx, "EXTREME FPS", extremeFps, x, y + 148, mouseX, mouseY);
+            ctx.drawCenteredTextWithShadow(textRenderer, Text.literal("Extreme mode lowers visual quality"), width / 2, y + 190, 0xFFCCCCCC);\n            ctx.drawCenteredTextWithShadow(textRenderer, Text.literal("Tap RIGHT SHIFT to close"), width / 2, y + 206, 0xFFCCCCCC);
             super.render(ctx, mouseX, mouseY, delta);
         }
 
@@ -84,7 +88,7 @@ public final class SifiedClient implements ClientModInitializer {
                 if (mouseY >= y + 50 && mouseY <= y + 72) fpsHud = !fpsHud;
                 else if (mouseY >= y + 74 && mouseY <= y + 96) keystrokes = !keystrokes;
                 else if (mouseY >= y + 98 && mouseY <= y + 120) armorHud = !armorHud;
-                else if (mouseY >= y + 122 && mouseY <= y + 144) customCrosshair = !customCrosshair;
+                else if (mouseY >= y + 122 && mouseY <= y + 144) customCrosshair = !customCrosshair;\n                else if (mouseY >= y + 146 && mouseY <= y + 168) {\n                    extremeFps = !extremeFps;\n                    applyExtremeFps(extremeFps);\n                }
                 else return super.mouseClicked(click, doubled);
                 return true;
             }
