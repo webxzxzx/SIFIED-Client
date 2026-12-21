@@ -4,7 +4,6 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.option.GraphicsMode;
 import net.minecraft.client.option.CloudRenderMode;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.Click;
@@ -44,7 +43,6 @@ public final class SifiedClient implements ClientModInitializer {
     private static boolean savedOptions = false;
     private static int oldViewDistance, oldSimulationDistance, oldCloudDistance, oldMaxFps;
     private static double oldEntityDistance;
-    private static GraphicsMode oldGraphicsMode;
     private static CloudRenderMode oldCloudMode;
     private static boolean oldEntityShadows, oldAo, oldVsync;
 
@@ -59,7 +57,6 @@ public final class SifiedClient implements ClientModInitializer {
                 oldEntityDistance = options.getEntityDistanceScaling().getValue();
                 oldCloudMode = options.getCloudRenderMode().getValue();
                 oldCloudDistance = options.getCloudRenderDistance().getValue();
-                oldGraphicsMode = options.getGraphicsMode().getValue();
                 oldEntityShadows = options.getEntityShadows().getValue();
                 oldAo = options.getAo().getValue();
                 oldMaxFps = options.getMaxFps().getValue();
@@ -72,7 +69,6 @@ public final class SifiedClient implements ClientModInitializer {
             options.getEntityDistanceScaling().setValue(0.5);
             options.getCloudRenderMode().setValue(CloudRenderMode.OFF);
             options.getCloudRenderDistance().setValue(0);
-            options.getGraphicsMode().setValue(GraphicsMode.FAST);
             options.getEntityShadows().setValue(false);
             options.getAo().setValue(false);
             options.getMaxFps().setValue(260);
@@ -83,7 +79,6 @@ public final class SifiedClient implements ClientModInitializer {
             options.getEntityDistanceScaling().setValue(oldEntityDistance);
             options.getCloudRenderMode().setValue(oldCloudMode);
             options.getCloudRenderDistance().setValue(oldCloudDistance);
-            options.getGraphicsMode().setValue(oldGraphicsMode);
             options.getEntityShadows().setValue(oldEntityShadows);
             options.getAo().setValue(oldAo);
             options.getMaxFps().setValue(oldMaxFps);
