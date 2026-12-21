@@ -115,4 +115,3 @@ public final class SifiedClient implements ClientModInitializer {
         @Override public boolean shouldPause(){return false;}
     }
 }
-}
