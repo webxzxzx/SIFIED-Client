@@ -41,7 +41,58 @@ public final class SifiedClient implements ClientModInitializer {
         });
     }
 
-    private static boolean savedOptions = false;\n    private static int oldViewDistance, oldSimulationDistance, oldCloudDistance, oldMaxFps;\n    private static double oldEntityDistance;\n    private static GraphicsMode oldGraphicsMode;\n    private static CloudRenderMode oldCloudMode;\n    private static boolean oldEntityShadows, oldAo, oldVsync;\n\n    private static void applyExtremeFps(boolean enabled) {\n        MinecraftClient client = MinecraftClient.getInstance();\n        if (client == null) return;\n        var options = client.options;\n        if (enabled) {\n            if (!savedOptions) {\n                oldViewDistance = options.getViewDistance().getValue();\n                oldSimulationDistance = options.getSimulationDistance().getValue();\n                oldEntityDistance = options.getEntityDistanceScaling().getValue();\n                oldCloudMode = options.getCloudRenderMode().getValue();\n                oldCloudDistance = options.getCloudRenderDistance().getValue();\n                oldGraphicsMode = options.getGraphicsMode().getValue();\n                oldEntityShadows = options.getEntityShadows().getValue();\n                oldAo = options.getAo().getValue();\n                oldMaxFps = options.getMaxFps().getValue();\n                oldVsync = options.getEnableVsync().getValue();\n                savedOptions = true;\n            }\n            // Aggressive client-side profile: trades visuals and distant simulation for frame rate.\n            options.getViewDistance().setValue(6);\n            options.getSimulationDistance().setValue(4);\n            options.getEntityDistanceScaling().setValue(0.5);\n            options.getCloudRenderMode().setValue(CloudRenderMode.OFF);\n            options.getCloudRenderDistance().setValue(0);\n            options.getGraphicsMode().setValue(GraphicsMode.FAST);\n            options.getEntityShadows().setValue(false);\n            options.getAo().setValue(false);\n            options.getMaxFps().setValue(260);\n            options.getEnableVsync().setValue(false);\n        } else if (savedOptions) {\n            options.getViewDistance().setValue(oldViewDistance);\n            options.getSimulationDistance().setValue(oldSimulationDistance);\n            options.getEntityDistanceScaling().setValue(oldEntityDistance);\n            options.getCloudRenderMode().setValue(oldCloudMode);\n            options.getCloudRenderDistance().setValue(oldCloudDistance);\n            options.getGraphicsMode().setValue(oldGraphicsMode);\n            options.getEntityShadows().setValue(oldEntityShadows);\n            options.getAo().setValue(oldAo);\n            options.getMaxFps().setValue(oldMaxFps);\n            options.getEnableVsync().setValue(oldVsync);\n            savedOptions = false;\n        }\n    }\n\n    public static final class SifiedMenu extends Screen {
+    private static boolean savedOptions = false;
+    private static int oldViewDistance, oldSimulationDistance, oldCloudDistance, oldMaxFps;
+    private static double oldEntityDistance;
+    private static GraphicsMode oldGraphicsMode;
+    private static CloudRenderMode oldCloudMode;
+    private static boolean oldEntityShadows, oldAo, oldVsync;
+
+    private static void applyExtremeFps(boolean enabled) {
+        MinecraftClient client = MinecraftClient.getInstance();
+        if (client == null) return;
+        var options = client.options;
+        if (enabled) {
+            if (!savedOptions) {
+                oldViewDistance = options.getViewDistance().getValue();
+                oldSimulationDistance = options.getSimulationDistance().getValue();
+                oldEntityDistance = options.getEntityDistanceScaling().getValue();
+                oldCloudMode = options.getCloudRenderMode().getValue();
+                oldCloudDistance = options.getCloudRenderDistance().getValue();
+                oldGraphicsMode = options.getGraphicsMode().getValue();
+                oldEntityShadows = options.getEntityShadows().getValue();
+                oldAo = options.getAo().getValue();
+                oldMaxFps = options.getMaxFps().getValue();
+                oldVsync = options.getEnableVsync().getValue();
+                savedOptions = true;
+            }
+            // Aggressive client-side profile: trades visuals and distant simulation for frame rate.
+            options.getViewDistance().setValue(6);
+            options.getSimulationDistance().setValue(4);
+            options.getEntityDistanceScaling().setValue(0.5);
+            options.getCloudRenderMode().setValue(CloudRenderMode.OFF);
+            options.getCloudRenderDistance().setValue(0);
+            options.getGraphicsMode().setValue(GraphicsMode.FAST);
+            options.getEntityShadows().setValue(false);
+            options.getAo().setValue(false);
+            options.getMaxFps().setValue(260);
+            options.getEnableVsync().setValue(false);
+        } else if (savedOptions) {
+            options.getViewDistance().setValue(oldViewDistance);
+            options.getSimulationDistance().setValue(oldSimulationDistance);
+            options.getEntityDistanceScaling().setValue(oldEntityDistance);
+            options.getCloudRenderMode().setValue(oldCloudMode);
+            options.getCloudRenderDistance().setValue(oldCloudDistance);
+            options.getGraphicsMode().setValue(oldGraphicsMode);
+            options.getEntityShadows().setValue(oldEntityShadows);
+            options.getAo().setValue(oldAo);
+            options.getMaxFps().setValue(oldMaxFps);
+            options.getEnableVsync().setValue(oldVsync);
+            savedOptions = false;
+        }
+    }
+
+    public static final class SifiedMenu extends Screen {
         private static final int BG = 0xFF180D2B;
         private static final int PANEL = 0xFF39205C;
         private static final int YELLOW = 0xFFFFD83D;
@@ -64,8 +115,10 @@ public final class SifiedClient implements ClientModInitializer {
             drawModule(ctx, "FPS HUD", fpsHud, x, y + 52, mouseX, mouseY);
             drawModule(ctx, "Keystrokes", keystrokes, x, y + 76, mouseX, mouseY);
             drawModule(ctx, "Armor HUD", armorHud, x, y + 100, mouseX, mouseY);
-            drawModule(ctx, "Custom Crosshair", customCrosshair, x, y + 124, mouseX, mouseY);\n            drawModule(ctx, "EXTREME FPS", extremeFps, x, y + 148, mouseX, mouseY);
-            ctx.drawCenteredTextWithShadow(textRenderer, Text.literal("Extreme mode lowers visual quality"), width / 2, y + 190, 0xFFCCCCCC);\n            ctx.drawCenteredTextWithShadow(textRenderer, Text.literal("Tap RIGHT SHIFT to close"), width / 2, y + 206, 0xFFCCCCCC);
+            drawModule(ctx, "Custom Crosshair", customCrosshair, x, y + 124, mouseX, mouseY);
+            drawModule(ctx, "EXTREME FPS", extremeFps, x, y + 148, mouseX, mouseY);
+            ctx.drawCenteredTextWithShadow(textRenderer, Text.literal("Extreme mode lowers visual quality"), width / 2, y + 190, 0xFFCCCCCC);
+            ctx.drawCenteredTextWithShadow(textRenderer, Text.literal("Tap RIGHT SHIFT to close"), width / 2, y + 206, 0xFFCCCCCC);
             super.render(ctx, mouseX, mouseY, delta);
         }
 
@@ -88,7 +141,11 @@ public final class SifiedClient implements ClientModInitializer {
                 if (mouseY >= y + 50 && mouseY <= y + 72) fpsHud = !fpsHud;
                 else if (mouseY >= y + 74 && mouseY <= y + 96) keystrokes = !keystrokes;
                 else if (mouseY >= y + 98 && mouseY <= y + 120) armorHud = !armorHud;
-                else if (mouseY >= y + 122 && mouseY <= y + 144) customCrosshair = !customCrosshair;\n                else if (mouseY >= y + 146 && mouseY <= y + 168) {\n                    extremeFps = !extremeFps;\n                    applyExtremeFps(extremeFps);\n                }
+                else if (mouseY >= y + 122 && mouseY <= y + 144) customCrosshair = !customCrosshair;
+                else if (mouseY >= y + 146 && mouseY <= y + 168) {
+                    extremeFps = !extremeFps;
+                    applyExtremeFps(extremeFps);
+                }
                 else return super.mouseClicked(click, doubled);
                 return true;
             }
