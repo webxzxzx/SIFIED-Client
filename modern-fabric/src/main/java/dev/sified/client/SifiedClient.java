@@ -92,7 +92,7 @@ public final class SifiedClient implements ClientModInitializer {
         private static final int PANEL = 0xFF39205C;
         private static final int ACCENT = 0xFFB88AFF;
         private static final int PURPLE = 0xFFB88AFF;
-        private static final int ROW = 24;
+        private int section = 0; // 0 = HUD, 1 = Performance
 
         public SifiedMenu() {
             super(Text.literal("SIFIED Client"));
@@ -101,47 +101,60 @@ public final class SifiedClient implements ClientModInitializer {
         @Override
         public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
             ctx.fill(0, 0, width, height, BG);
-            int x = width / 2 - 115;
-            int y = height / 2 - 92;
-            ctx.fill(x, y, x + 230, y + 224, PANEL);
-            ctx.fill(x, y, x + 230, y + 4, ACCENT);
-            ctx.drawCenteredTextWithShadow(textRenderer, Text.literal("SIFIED"), width / 2, y + 14, ACCENT);
-            ctx.drawCenteredTextWithShadow(textRenderer, Text.literal("RIGHT SHIFT  •  CLICK TO TOGGLE"), width / 2, y + 32, PURPLE);
-            drawModule(ctx, "FPS HUD", fpsHud, x, y + 52, mouseX, mouseY);
-            drawModule(ctx, "Keystrokes", keystrokes, x, y + 76, mouseX, mouseY);
-            drawModule(ctx, "Armor HUD", armorHud, x, y + 100, mouseX, mouseY);
-            drawModule(ctx, "Custom Crosshair", customCrosshair, x, y + 124, mouseX, mouseY);
-            drawModule(ctx, "EXTREME FPS", extremeFps, x, y + 148, mouseX, mouseY);
-            ctx.drawCenteredTextWithShadow(textRenderer, Text.literal("Extreme mode lowers visual quality"), width / 2, y + 190, 0xFFCCCCCC);
-            ctx.drawCenteredTextWithShadow(textRenderer, Text.literal("Tap RIGHT SHIFT to close"), width / 2, y + 206, 0xFFCCCCCC);
+            int x = width / 2 - 145;
+            int y = height / 2 - 115;
+            ctx.fill(x, y, x + 290, y + 250, PANEL);
+            ctx.fill(x, y, x + 290, y + 4, ACCENT);
+            ctx.drawCenteredTextWithShadow(textRenderer, Text.literal("SIFIED  •  MODULE MANAGER"), width / 2, y + 14, ACCENT);
+            drawTab(ctx, "HUD", x + 10, y + 38, section == 0, mouseX, mouseY);
+            drawTab(ctx, "Performance", x + 150, y + 38, section == 1, mouseX, mouseY);
+            ctx.drawTextWithShadow(textRenderer, Text.literal(section == 0 ? "HUD Modules" : "Performance Modules"), x + 16, y + 68, PURPLE);
+            if (section == 0) {
+                drawModule(ctx, "FPS HUD", fpsHud, x, y + 84, mouseX, mouseY);
+                drawModule(ctx, "Keystrokes", keystrokes, x, y + 108, mouseX, mouseY);
+                drawModule(ctx, "Armor HUD", armorHud, x, y + 132, mouseX, mouseY);
+                drawModule(ctx, "Custom Crosshair", customCrosshair, x, y + 156, mouseX, mouseY);
+            } else {
+                drawModule(ctx, "Extreme FPS", extremeFps, x, y + 84, mouseX, mouseY);
+                ctx.drawTextWithShadow(textRenderer, Text.literal("Lowers graphics settings for performance"), x + 16, y + 116, 0xFFCCCCCC);
+            }
+            ctx.drawCenteredTextWithShadow(textRenderer, Text.literal("RIGHT SHIFT  •  CLOSE MENU"), width / 2, y + 226, 0xFFCCCCCC);
             super.render(ctx, mouseX, mouseY, delta);
         }
 
+        private void drawTab(DrawContext ctx, String label, int x, int y, boolean selected, int mouseX, int mouseY) {
+            boolean hover = mouseX >= x && mouseX <= x + 130 && mouseY >= y && mouseY <= y + 22;
+            ctx.fill(x, y, x + 130, y + 22, selected ? 0xFF7546A8 : hover ? 0xFF543477 : 0xFF24143C);
+            ctx.drawCenteredTextWithShadow(textRenderer, Text.literal(label), x + 65, y + 7, selected ? 0xFFFFFFFF : PURPLE);
+        }
+
         private void drawModule(DrawContext ctx, String label, boolean enabled, int x, int y, int mouseX, int mouseY) {
-            boolean hover = mouseX >= x + 10 && mouseX <= x + 220 && mouseY >= y - 2 && mouseY <= y + 20;
-            ctx.fill(x + 10, y - 2, x + 220, y + 20, hover ? 0xFF543477 : 0xFF24143C);
+            boolean hover = mouseX >= x + 10 && mouseX <= x + 280 && mouseY >= y - 2 && mouseY <= y + 20;
+            ctx.fill(x + 10, y - 2, x + 280, y + 20, hover ? 0xFF543477 : 0xFF24143C);
             ctx.drawTextWithShadow(textRenderer, Text.literal(label), x + 20, y + 4, 0xFFFFFFFF);
-            ctx.drawTextWithShadow(textRenderer, Text.literal(enabled ? "ON" : "OFF"), x + 184, y + 4, enabled ? ACCENT : PURPLE);
+            ctx.drawTextWithShadow(textRenderer, Text.literal(enabled ? "ON" : "OFF"), x + 244, y + 4, enabled ? ACCENT : PURPLE);
         }
 
         @Override
         public boolean mouseClicked(Click click, boolean doubled) {
-            double mouseX = click.x();
-            double mouseY = click.y();
-            int button = click.button();
-            if (button != 0) return super.mouseClicked(click, doubled);
-            int x = width / 2 - 115;
-            int y = height / 2 - 92;
-            if (mouseX >= x + 10 && mouseX <= x + 220) {
-                if (mouseY >= y + 50 && mouseY <= y + 72) fpsHud = !fpsHud;
-                else if (mouseY >= y + 74 && mouseY <= y + 96) keystrokes = !keystrokes;
-                else if (mouseY >= y + 98 && mouseY <= y + 120) armorHud = !armorHud;
-                else if (mouseY >= y + 122 && mouseY <= y + 144) customCrosshair = !customCrosshair;
-                else if (mouseY >= y + 146 && mouseY <= y + 168) {
+            double mx = click.x(), my = click.y();
+            if (click.button() != 0) return super.mouseClicked(click, doubled);
+            int x = width / 2 - 145, y = height / 2 - 115;
+            if (my >= y + 38 && my <= y + 60) {
+                if (mx >= x + 10 && mx <= x + 140) { section = 0; return true; }
+                if (mx >= x + 150 && mx <= x + 280) { section = 1; return true; }
+            }
+            if (mx >= x + 10 && mx <= x + 280) {
+                if (section == 0) {
+                    if (my >= y + 82 && my <= y + 106) fpsHud = !fpsHud;
+                    else if (my >= y + 106 && my <= y + 130) keystrokes = !keystrokes;
+                    else if (my >= y + 130 && my <= y + 154) armorHud = !armorHud;
+                    else if (my >= y + 154 && my <= y + 178) customCrosshair = !customCrosshair;
+                    else return super.mouseClicked(click, doubled);
+                } else if (my >= y + 82 && my <= y + 106) {
                     extremeFps = !extremeFps;
                     applyExtremeFps(extremeFps);
-                }
-                else return super.mouseClicked(click, doubled);
+                } else return super.mouseClicked(click, doubled);
                 return true;
             }
             return super.mouseClicked(click, doubled);
@@ -152,4 +165,5 @@ public final class SifiedClient implements ClientModInitializer {
             return false;
         }
     }
+}
 }
