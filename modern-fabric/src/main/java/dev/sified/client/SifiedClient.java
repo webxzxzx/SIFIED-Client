@@ -105,7 +105,7 @@ public final class SifiedClient implements ClientModInitializer {
             int y = height / 2 - 92;
             ctx.fill(x, y, x + 230, y + 224, PANEL);
             ctx.fill(x, y, x + 230, y + 4, ACCENT);
-            ctx.drawCenteredTextWithShadow(textRenderer, Text.literal("SIFIED"), width / 2, y + 14, YELLOW);
+            ctx.drawCenteredTextWithShadow(textRenderer, Text.literal("SIFIED"), width / 2, y + 14, ACCENT);
             ctx.drawCenteredTextWithShadow(textRenderer, Text.literal("RIGHT SHIFT  •  CLICK TO TOGGLE"), width / 2, y + 32, PURPLE);
             drawModule(ctx, "FPS HUD", fpsHud, x, y + 52, mouseX, mouseY);
             drawModule(ctx, "Keystrokes", keystrokes, x, y + 76, mouseX, mouseY);
